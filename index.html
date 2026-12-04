@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="rose">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloomFocus 🌸 | Aesthetic Study & Pomodoro Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">🌸</span>
+        <h1>BloomFocus</h1>
+      </div>
+      <div class="theme-picker">
+        <button class="theme-btn rose active" data-set-theme="rose" title="Soft Rose"></button>
+        <button class="theme-btn matcha" data-set-theme="matcha" title="Matcha Latte"></button>
+        <button class="theme-btn lavender" data-set-theme="lavender" title="Lavender Mist"></button>
+        <button class="theme-btn vanilla" data-set-theme="vanilla" title="Warm Vanilla"></button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-layout">
+      <!-- Timer Card -->
+      <section class="card timer-card">
+        <div class="modes-nav">
+          <button class="mode-btn active" data-mode="pomodoro">Pomodoro (25m)</button>
+          <button class="mode-btn" data-mode="shortBreak">Pause (5m)</button>
+          <button class="mode-btn" data-mode="longBreak">Longue Pause (15m)</button>
+        </div>
+
+        <div class="timer-display-wrap">
+          <div class="circle-progress">
+            <svg viewBox="0 0 100 100">
+              <circle class="bg-circle" cx="50" cy="50" r="45"></circle>
+              <circle class="progress-circle" id="progressCircle" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="timer-text">
+              <span id="timeDisplay">25:00</span>
+              <p id="currentModeLabel" class="mode-label">Temps de focus</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="startBtn" class="primary-btn">Démarrer ✨</button>
+          <button id="resetBtn" class="secondary-btn" title="Réinitialiser">↺</button>
+        </div>
+
+        <!-- Ambient sound controls -->
+        <div class="ambient-bar">
+          <span class="ambient-title">🎧 Ambiance sonore :</span>
+          <div class="ambient-chips">
+            <button class="chip active" data-ambient="none">Silencieux</button>
+            <button class="chip" data-ambient="rain">🌧️ Pluie douce</button>
+            <button class="chip" data-ambient="cafe">☕ Café lofi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar: Tasks & Daily Stats -->
+      <aside class="sidebar">
+        <!-- Daily Goals Card -->
+        <div class="card goals-card">
+          <div class="card-header">
+            <h3>✨ Tâches du jour</h3>
+            <span class="badge" id="taskCounter">0 / 0</span>
+          </div>
+          <form id="taskForm" class="task-input-group">
+            <input type="text" id="taskInput" placeholder="Ex: Réviser l'algorithme..." required />
+            <button type="submit" class="add-task-btn">+</button>
+          </form>
+          <ul id="taskList" class="task-list">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="card stats-card">
+          <h3>📊 Statistiques de session</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="sessionsCompleted">0</span>
+              <span class="stat-name">Sessions finies</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="minutesFocused">0</span>
+              <span class="stat-name">Minutes de focus</span>
+            </div>
+          </div>
+          <p class="quote-text">« La régularité bat le talent quand le talent ne travaille pas avec passion. » 🌷</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Créé avec passion par <a href="https://github.com/youmah12" target="_blank">Youmah</a> • BloomFocus v1.0 🎀</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
